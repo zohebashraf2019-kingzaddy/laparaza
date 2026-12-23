@@ -7,7 +7,8 @@ import { reviews } from "@/data/reviews";
 import { Garland } from "./PapelPicado";
 import { MuralBorder } from "./Mural";
 import { OpenStatus } from "./OpenStatus";
-import { LangSwitch } from "./Header";
+import { HomeLink, LangSwitch } from "./Header";
+import { MapFrame } from "./MapFrame";
 import { Facebook, Instagram } from "./Icons";
 
 export type P = { locale: Locale; t: Messages };
@@ -16,7 +17,7 @@ const ext = { target: "_blank", rel: "noopener" } as const;
 export function PageHead({ title, intro, children }: { title: string; intro?: string; children?: React.ReactNode }) {
   return (
     <div className="relative overflow-hidden bg-wall text-cream">
-      <Garland className="no-print h-20 sm:h-28 lg:h-auto" />
+      <Garland className="no-print h-20 sm:h-28 lg:h-auto lg:aspect-[1600/175]" />
       <div className="wrap pt-6 pb-12 md:pt-8 md:pb-16">
         <h1 className="h-xl !text-[clamp(2.5rem,5.6vw,4.6rem)] max-w-[18ch]">{title}</h1>
         {intro && <p className="mt-5 max-w-[56ch] text-xl md:text-[1.4rem]">{intro}</p>}
@@ -107,7 +108,7 @@ export function Visit({ locale, t, heading = true }: P & { heading?: boolean }) 
             <Link href={`/${locale}/catering`} className="btn btn-line">{t.visit.plan}</Link>
           </div>
         </div>
-        <iframe src={business.links.mapEmbed} title={t.visit.map} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[24rem] w-full border-0 bg-walnut lg:h-full lg:min-h-[36rem]" />
+        <MapFrame title={t.visit.map} />
       </div>
     </section>
   );
@@ -143,7 +144,7 @@ export function Footer({ locale, t }: P) {
       <div className="overflow-hidden bg-wall"><MuralBorder className="h-28 sm:h-40" /></div>
       <div className="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
-          <Image src="/branding/logo-primary.webp" alt={business.name} width={960} height={651} sizes="230px" className="w-56" />
+          <HomeLink locale={locale} label={`${business.name}, ${t.nav.home}`} className="inline-block"><Image src="/branding/logo-primary.webp" alt="" width={960} height={651} sizes="230px" className="w-56" /></HomeLink>
           <p className="mt-5 max-w-[30ch] font-display text-xl">{t.footer.tagline}</p>
           <div className="mt-4 -ml-2.5"><LangSwitch locale={locale} label={t.nav.switch} /></div>
         </div>

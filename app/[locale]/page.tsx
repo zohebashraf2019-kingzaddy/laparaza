@@ -35,7 +35,7 @@ export default async function Home({ params }: PageProps) {
       <section className="relative isolate flex min-h-[calc(100svh-4.75rem)] flex-col overflow-hidden bg-wall text-cream md:max-h-[60rem]">
         <LoopVideo src="/video/hero.mp4" mobileSrc="/video/hero-mobile.mp4" poster="/images/salsa-skillet.webp" priority labels={{ play: t.hero.play, pause: t.hero.pause }} className="absolute inset-0" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(26,19,14,.94)_8%,rgba(26,19,14,.5)_48%,rgba(26,19,14,.2)_80%),linear-gradient(to_right,rgba(26,19,14,.6),transparent_70%)]" />
-        <Garland className="relative h-24 sm:h-28 lg:h-auto" />
+        <Garland className="h-24 sm:h-28 lg:h-auto lg:aspect-[1600/175]" />
         <div className="wrap pointer-events-none relative mt-auto pt-6 pb-20 md:pb-16">
           <p className="text-lg font-bold md:text-xl">{t.hero.since}</p>
           <h1 className="h-xl mt-3">{t.hero.title1}<br />{t.hero.title2}</h1>

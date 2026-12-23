@@ -31,6 +31,23 @@ export function LangSwitch({ locale, label }: { locale: Locale; label: string })
   );
 }
 
+/** The logo: opens the homepage, or glides back to the top when already there. */
+export function HomeLink({ locale, label, className, children }: { locale: Locale; label: string; className?: string; children: React.ReactNode }) {
+  const path = usePathname();
+  const home = `/${locale}`;
+  return (
+    <Link href={home} aria-label={label} className={className} onClick={(e) => {
+      if (path !== home || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (location.hash) history.replaceState(null, "", home);
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // From far down, jump close first so the glide stays short.
+      if (scrollY > innerHeight * 2) scrollTo({ top: innerHeight * 1.2, behavior: "instant" });
+      scrollTo({ top: 0, behavior: calm ? "instant" : "smooth" });
+    }}>{children}</Link>
+  );
+}
+
 export function Header({ locale, t }: { locale: Locale; t: Messages }) {
   const path = usePathname();
   const dlg = useRef<HTMLDialogElement>(null);
@@ -47,9 +64,9 @@ export function Header({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     <header className="sticky top-0 z-40 bg-espresso text-cream">
       <div className="mx-auto flex h-[4.75rem] max-w-[96rem] items-center gap-4 px-4 sm:px-6">
-        <Link href={href("")} aria-label={`${business.name}, ${t.nav.home}`} className="shrink-0">
+        <HomeLink locale={locale} label={`${business.name}, ${t.nav.home}`} className="shrink-0">
           <Image src="/branding/logo-primary.webp" alt="" width={960} height={651} priority sizes="110px" className="h-[4.1rem] w-auto" />
-        </Link>
+        </HomeLink>
         <nav aria-label={t.nav.label} className="mx-auto hidden nav:block">
           <ul className="flex items-center">
             {navPaths.slice(1).map((p) => {
@@ -80,7 +97,7 @@ export function Header({ locale, t }: { locale: Locale; t: Messages }) {
           <ul className="mt-1">
             {navPaths.map((p) => (
               <li key={p}>
-                <Link href={href(p)} onClick={() => setOpen(false)} aria-current={path === href(p) ? "page" : undefined}
+                <Link href={href(p)} onClick={() => { setOpen(false); if (path === href(p)) scrollTo({ top: 0, behavior: "instant" }); }} aria-current={path === href(p) ? "page" : undefined}
                   className="block py-2.5 font-display text-[1.7rem] leading-tight font-bold aria-[current]:text-naranja">{t.nav[navKey(p)]}</Link>
               </li>
             ))}

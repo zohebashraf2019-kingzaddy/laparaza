@@ -1,3 +1,4 @@
+import { FlagPauser } from "./FlagPauser";
 import { diamond, dot, ring } from "@/lib/folk";
 
 const sheet = "M0 0H100V112a10 11 0 0 1-20 0a10 11 0 0 1-20 0a10 11 0 0 1-20 0a10 11 0 0 1-20 0a10 11 0 0 1-20 0Z";
@@ -11,26 +12,32 @@ const designs = [
 ];
 const colors = ["#C4286B", "#F0922B", "#1F7A68", "#2F5FB0", "#A64B32", "#E2B23C"];
 
-/** Strings of cut paper flags, like the ones on the restaurant's ceiling. */
+/**
+ * Strings of cut paper flags, like the ones on the restaurant's ceiling.
+ * Each flag is its own HTML layer so the graphics card can move it without
+ * redrawing the page; <FlagPauser> stops them when they are off screen.
+ */
 export function Garland({ className = "" }: { className?: string }) {
-  const swag = 800, n = 7;
-  const y = (x: number) => 6 + 42 * Math.sin((Math.PI * (x % swag)) / swag);
+  const swag = 800, n = 7, W = 1600, H = 175;
   const flags = [0, 1].flatMap((s) => Array.from({ length: n }, (_, i) => {
     const x = s * swag + (swag / n) * (i + 0.5);
-    const tilt = Math.atan((42 * Math.PI / swag) * Math.cos((Math.PI * (x % swag)) / swag)) * (180 / Math.PI);
-    return { x, y: y(x), tilt, k: s * n + i };
+    const a = (Math.PI * (x % swag)) / swag;
+    return { x, y: 6 + 42 * Math.sin(a), tilt: Math.atan(((42 * Math.PI) / swag) * Math.cos(a)) * (180 / Math.PI), k: s * n + i };
   }));
   return (
-    <svg viewBox="0 0 1600 175" preserveAspectRatio="xMidYMin slice" aria-hidden="true" className={`pointer-events-none block w-full ${className}`}>
-      <path d={[0, 1].map((s) => `M${s * swag} 6Q${s * swag + swap(swag)} 90 ${(s + 1) * swag} 6`).join("")} fill="none" stroke="#F5E6BB" strokeWidth="2.5" />
-      {flags.map((f) => (
-        <g key={f.k} transform={`translate(${f.x} ${f.y}) rotate(${f.tilt})`}>
-          <g className="flag" style={{ animationDelay: `${-(f.k * 0.7) % 5}s` }}>
-            <path transform="translate(-46 0) scale(.92)" fillRule="evenodd" fill={colors[f.k % colors.length]} d={sheet + top + fringe + designs[f.k % 3]} />
-          </g>
-        </g>
-      ))}
-    </svg>
+    <FlagPauser className={`pointer-events-none relative w-full overflow-x-clip ${className}`}>
+      <div className="absolute top-0 left-1/2 h-full -translate-x-1/2" style={{ aspectRatio: `${W} / ${H}` }}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full">
+          <path d="M0 6Q400 90 800 6M800 6Q1200 90 1600 6" fill="none" stroke="#F5E6BB" strokeWidth="2.5" />
+        </svg>
+        {flags.map((f) => (
+          <div key={f.k} className="absolute" style={{ left: `${((f.x - 46) / W) * 100}%`, top: `${(f.y / H) * 100}%`, width: `${(92 / W) * 100}%`, transform: `rotate(${f.tilt.toFixed(2)}deg)`, transformOrigin: "50% 0" }}>
+            <svg viewBox="0 0 100 124" className="flag block w-full" style={{ animationDelay: `${(-(f.k * 0.7) % 5).toFixed(1)}s` }}>
+              <path fillRule="evenodd" fill={colors[f.k % colors.length]} d={sheet + top + fringe + designs[f.k % 3]} />
+            </svg>
+          </div>
+        ))}
+      </div>
+    </FlagPauser>
   );
 }
-const swap = (w: number) => w / 2;
