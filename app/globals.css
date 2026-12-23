@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #241c16;
+  --color-wall: #1a130e;
+  --color-cream: #f5e6bb;
+  --color-gold: #c5a577;
+  --color-terracotta: #a64b32;
+  --color-walnut: #68472d;
+  --color-ivory: #fff9ed;
+  /* Accents taken from the restaurant's mural and papel picado */
+  --color-rosa: #c4286b;
+  --color-naranja: #f0922b;
+  --color-agave: #1f7a68;
+  --color-azul: #2f5fb0;
+  --font-display: var(--font-texturina), Georgia, serif;
+  --font-sans: var(--font-alegreya), "Segoe UI", sans-serif;
+  --breakpoint-nav: 74rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; background: var(--color-wall); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1.1875rem; line-height: 1.5; color: var(--color-espresso); background: var(--color-ivory); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
+  h3 { line-height: 1.15; letter-spacing: 0; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-naranja); outline-offset: 3px; border-radius: 2px; }
+  .on-light :focus-visible, .on-light:focus-visible { outline-color: var(--color-rosa); }
+  ::selection { background: var(--color-rosa); color: var(--color-ivory); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.15rem, 4vw, 3rem); }
+  .h-xl { font-size: clamp(2.7rem, 7.2vw, 6rem); line-height: 0.98; }
+  .h-lg { font-size: clamp(2.2rem, 4.8vw, 3.9rem); }
+  .h-md { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.1rem; padding: .55rem 1.5rem; font-weight: 700; font-size: 1.125rem; line-height: 1.15; text-align: center; border: 2px solid transparent; transition: background-color .15s, color .15s; }
+  .btn-rosa { background: var(--color-rosa); color: var(--color-ivory); }
+  .btn-rosa:hover { background: #a51d57; }
+  .btn-cream { background: var(--color-cream); color: var(--color-espresso); }
+  .btn-cream:hover { background: var(--color-ivory); }
+  .btn-line { border-color: currentColor; }
+  .btn-line:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+  .link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .link:hover { text-decoration-thickness: 4px; }
+
+  .flag { transform-origin: 0 0; animation: sway 5s ease-in-out infinite alternate; }
+
+  /* A card cut like a sheet of papel picado: straight top, punched and scalloped foot. */
+  .picado {
+    --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H40V28A20 18 0 0 1 0 28ZM20 21a6 6 0 1 0 .01 0ZM0 4l5 8-5 8ZM40 4l-5 8 5 8ZM20 3l4 6-4 6-4-6Z'/%3E%3C/svg%3E");
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 45px) no-repeat, var(--cut) bottom left / 40px 46px round no-repeat;
+    -webkit-mask-repeat: no-repeat, round no-repeat;
+    mask: linear-gradient(#000 0 0) top / 100% calc(100% - 45px) no-repeat, var(--cut) bottom left / 40px 46px round no-repeat;
+    padding-bottom: 50px;
+  }
+
+  .field { width: 100%; min-height: 3.1rem; padding: .6rem .85rem; background: #fff; border: 2px solid #8a6a4c; color: var(--color-espresso); font-size: 1.125rem; }
+  .field[aria-invalid="true"] { border-color: #a11431; background: #fff5f5; }
+  .noscroll { scrollbar-width: none; }
+  .noscroll::-webkit-scrollbar { display: none; }
+}
+
+/* Room for the descenders of the display face */
+h1 + p, h2.h-lg + p { margin-top: 1.6rem; }
+
+@keyframes sway { from { transform: rotate(-2.6deg) } to { transform: rotate(2.6deg) } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print, header, footer { display: none !important; }
+  .print-cols { display: block !important; columns: 2; column-gap: 10mm; }
+  .print-cols li { break-inside: avoid; }
+  .print-menu, .print-menu * { color: #000 !important; background: none !important; }
+}
